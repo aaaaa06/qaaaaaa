@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXEL ZONE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    background: #080812;
+    color: white;
+}
+
+/* 헤더 */
+header {
+    height: 70px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #10101f;
+    border-bottom: 2px solid #25253d;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #8b5cf6;
+}
+
+nav a {
+    color: #aaaabd;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+/* 히어로 */
+.hero {
+    min-height: 480px;
+    padding: 90px 7%;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 75% 50%, #5b21b6 0%, transparent 25%),
+        linear-gradient(135deg, #111126, #080812);
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.hero small {
+    color: #a78bfa;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: #8b5cf6;
+}
+
+.hero p {
+    color: #aaaabd;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.play-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 35px;
+    background: #8b5cf6;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.play-btn:hover {
+    background: #a78bfa;
+    transform: scale(1.05);
+}
+
+/* 게임 목록 */
+section {
+    padding: 70px 7%;
+}
+
+.section-title {
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+}
+
+.section-title p {
+    color: #77778f;
+    margin-top: 5px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.game {
+    background: #121222;
+    border: 1px solid #28283f;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.game:hover {
+    transform: translateY(-8px);
+    border-color: #8b5cf6;
+    box-shadow: 0 15px 40px rgba(139, 92, 246, 0.15);
+}
+
+.game-image {
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+}
+
+.game1 {
+    background: linear-gradient(135deg, #172554, #312e81);
+}
+
+.game2 {
+    background: linear-gradient(135deg, #431407, #9a3412);
+}
+
+.game3 {
+    background: linear-gradient(135deg, #052e16, #166534);
+}
+
+.game-content {
+    padding: 22px;
+}
+
+.game-content h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.game-content p {
+    color: #85859b;
+    font-size: 14px;
+}
+
+.game-button {
+    margin-top: 18px;
+    width: 100%;
+    padding: 11px;
+    background: #222238;
+    color: white;
+    border: 1px solid #373751;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.game-button:hover {
+    background: #8b5cf6;
+}
+
+/* 실제 게임 */
+#gameArea {
+    display: none;
+    text-align: center;
+    background: #0d0d1a;
+}
+
+.game-box {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    background: #151528;
+    border: 1px solid #33334e;
+    border-radius: 20px;
+}
+
+.score {
+    font-size: 25px;
+    color: #a78bfa;
+    margin: 15px;
+}
+
+#target {
+    width: 70px;
+    height: 70px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    margin: 30px auto;
+    cursor: pointer;
+    box-shadow: 0 0 30px #8b5cf6;
+    transition: 0.1s;
+}
+
+#target:hover {
+    transform: scale(1.1);
+}
+
+.start {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #8b5cf6;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 푸터 */
+footer {
+    padding: 35px;
+    text-align: center;
+    background: #050509;
+    color: #55556b;
+}
+
+/* 모바일 */
+@media(max-width: 800px) {
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .games {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🎮 PIXEL ZONE</div>
+
+    <nav>
+        <a href="#games">게임</a>
+        <a href="#gameArea">플레이</a>
+    </nav>
+
+</header>
+
+
+<!-- 메인 -->
+<div class="hero">
+
+    <div class="hero-text">
+
+        <small>WELCOME TO</small>
+
+        <h1>
+            GAME <span>ZONE</span>
+        </h1>
+
+        <p>
+            재미있는 미니게임을 즐겨보세요.<br>
+            친구와 점수를 비교하고 최고 기록에 도전하세요!
+        </p>
+
+        <a href="#games" class="play-btn">
+            🎮 게임 시작
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- 게임 목록 -->
+<section id="games">
+
+    <div class="section-title">
+        <h2>🔥 인기 게임</h2>
+        <p>원하는 게임을 선택해 플레이하세요.</p>
+    </div>
+
+
+    <div class="games">
+
+        <div class="game">
+
+            <div class="game-image game1">
+                🎯
+            </div>
+
+            <div class="game-content">
+
+                <h3>반응속도 테스트</h3>
+
+                <p>
+                    화면에 나타나는 목표를
+                    얼마나 빠르게 클릭할 수 있을까요?
+                </p>
+
+                <button class="game-button"
+                        onclick="openGame()">
+                    PLAY NOW
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="game">
+
+            <div class="game-image game2">
+                🚀
+            </div>
+
+            <div class="game-content">
+
+                <h3>SPACE BATTLE</h3>
+
+                <p>
+                    우주선을 조종해서
+                    외계인의 공격을 막아보세요.
+                </p>
+
+                <button class="game-button"
+                        onclick="comingSoon()">
+                    PLAY NOW
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="game">
+
+            <div class="game-image game3">
+                🧩
+            </div>
+
+            <div class="game-content">
+
+                <h3>PUZZLE MASTER</h3>
+
+                <p>
+                    두뇌를 사용해 다양한
+                    퍼즐을 빠르게 해결하세요.
+                </p>
+
+                <button class="game-button"
+                        onclick="comingSoon()">
+                    PLAY NOW
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- 게임 -->
+<section id="gameArea">
+
+    <div class="game-box">
+
+        <h2>🎯 반응속도 테스트</h2>
+
+        <p style="color:#85859b; margin-top:10px;">
+            시작 버튼을 누른 뒤 보라색 원을 최대한 빠르게 클릭하세요!
+        </p>
+
+        <div class="score">
+            점수: <span id="score">0</span>
+        </div>
+
+        <button class="start" onclick="startGame()">
+            게임 시작
+        </button>
+
+        <div id="target"
+             onclick="hitTarget()"
+             style="display:none;">
+        </div>
+
+        <p id="message" style="color:#77778f;">
+            준비되셨나요?
+        </p>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>🎮 PIXEL ZONE</p>
+    <p>Made for Gamers</p>
+</footer>
+
+
+<script>
+
+let score = 0;
+let gameRunning = false;
+let startTime = 0;
+
+function openGame() {
+
+    document.getElementById("gameArea").style.display = "block";
+
+    document.getElementById("gameArea")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+}
+
+
+function startGame() {
+
+    score = 0;
+    gameRunning = true;
+
+    document.getElementById("score").innerText = score;
+
+    document.getElementById("message").innerText =
+        "원하는 순간에 원을 클릭하세요!";
+
+    showTarget();
+}
+
+
+function showTarget() {
+
+    const target = document.getElementById("target");
+
+    target.style.display = "block";
+
+    target.style.marginTop =
+        Math.floor(Math.random() * 100) + "px";
+
+    startTime = Date.now();
+}
+
+
+function hitTarget() {
+
+    if (!gameRunning) return;
+
+    const reactionTime = Date.now() - startTime;
+
+    score += Math.max(1, Math.floor(1000 / reactionTime));
+
+    document.getElementById("score").innerText = score;
+
+    document.getElementById("message").innerText =
+        "⚡ 반응속도: " + reactionTime + "ms";
+
+    showTarget();
+}
+
+
+function comingSoon() {
+
+    alert("🚧 현재 개발 중입니다!\n조금만 기다려주세요.");
+
+}
+
+</script>
+
+</body>
+</html>
